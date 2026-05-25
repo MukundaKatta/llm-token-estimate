@@ -1,19 +1,17 @@
 # llm-token-estimate
 
-Fast heuristic token counter — no model files or API calls required.
+Fast heuristic token count estimation. No tiktoken. No dependencies.
 
 ```python
-from llm_token_estimate import estimate, estimate_messages, TokenBudget
+from llm_token_estimate import count_tokens, count_message_tokens, fits_in_context
 
-n = estimate("Hello, world!")                   # ~3
-n = estimate_messages(messages)                 # with overhead per message
-
-# budget tracking
-budget = TokenBudget(max_tokens=4096)
-budget.add("Some system prompt...")
-if budget.would_exceed(user_message):
-    trim_context()
-print(budget.remaining)
+count_tokens("hello world")          # 3
+count_message_tokens(messages)       # total with overhead
+fits_in_context(text, 200_000)       # True / False
 ```
 
-Auto-detects code and CJK content for better accuracy. Zero dependencies.
+## Install
+
+```bash
+pip install llm-token-estimate
+```
